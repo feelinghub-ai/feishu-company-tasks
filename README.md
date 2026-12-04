@@ -1,4 +1,4 @@
-# 飞书公司任务技能
+# 飞书协作与知识库
 
 用 Codex 和 `lark-cli` 在飞书多维表格里处理团队任务与知识。支持提单、派单、催办、阻塞求助、返工复验和任务线程评论，可按负责人、提单人、接单联系人及验收人进行原生 @。
 
@@ -10,18 +10,20 @@
    ```bash
    mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
    git clone https://github.com/feelinghub-ai/feishu-company-tasks.git \
-     "${CODEX_HOME:-$HOME/.codex}/skills/feishu-company-tasks"
+     "${CODEX_HOME:-$HOME/.codex}/skills/feishu-collaboration-and-knowledge"
    ```
 
 3. 在技能目录中将 `config.example.yaml` 复制为 `config.local.yaml`，填入你可访问的 Base 和所需表单、表或视图。字段、状态和权限见 [飞书配置说明](references/configuration.md)。本地配置已加入 `.gitignore`。
-4. 在 Codex 中调用 `$feishu-company-tasks`。
+4. 在 Codex 中调用 `$feishu-collaboration-and-knowledge`。
+
+从 1.x 升级时，可把原技能的 `config.local.yaml` 复制到新技能目录，并将常用提示词里的调用名更新为 `$feishu-collaboration-and-knowledge`。
 
 ## 使用示例
 
-- `$feishu-company-tasks 查看本部门待接单的任务。`
-- `$feishu-company-tasks 在这条任务下评论并 @ 负责人，请他今天下班前补验收截图。<任务链接>`
-- `$feishu-company-tasks 列出已超期的任务和拟提醒对象。`
-- `$feishu-company-tasks 把这条任务的处理结论保存到知识库，并附任务链接。<任务链接>`
+- `$feishu-collaboration-and-knowledge 查看本部门待接单的任务。`
+- `$feishu-collaboration-and-knowledge 在这条任务下评论并 @ 负责人，请他今天下班前补验收截图。<任务链接>`
+- `$feishu-collaboration-and-knowledge 帮我在知识库找跨部门协作的操作指南。`
+- `$feishu-collaboration-and-knowledge 把这条任务的处理结论保存到知识库，并附任务链接。<任务链接>`
 
 评论、提醒和数据更新在当前飞书身份具备相应权限时执行。Base 表单、提醒工作流和知识表由各团队配置。
 

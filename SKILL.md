@@ -1,9 +1,9 @@
 ---
-name: feishu-company-tasks
-description: 在飞书多维表格中提单、查单、派单、评论回复、按任务角色 @ 同事、催办、处理阻塞和验收，也可保存与检索公司资料。
+name: feishu-collaboration-and-knowledge
+description: 在飞书多维表格中协作处理任务与团队知识。支持提单、派单、进度跟进、任务评论、按角色 @ 同事和验收，以及保存、检索团队资料和沉淀协作结论。
 ---
 
-# 飞书公司任务
+# 飞书协作与知识库
 
 使用当前团队的飞书多维表格和已有授权的 `lark-cli` 身份。先读取技能目录中的 `config.local.yaml`，或采用用户本次明确给出的 Base、表和视图。各流程中的默认字段和状态名按本地配置映射。缺少本次操作所需的目标时，读取 [配置说明](references/configuration.md) 后定位它。定位任务、提单或修改台账时，读取 [任务入口与 CLI 操作](references/feishu.md)。
 
