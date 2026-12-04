@@ -13,7 +13,7 @@ FILES = (
     "SKILL.md",
     "README.md",
     "CONTRIBUTING.md",
-    "LICENSE",
+    "LICENSE.txt",
     "agents/openai.yaml",
     "config.example.yaml",
     "references/configuration.md",
@@ -44,6 +44,8 @@ def package(version, output):
     contents = {}
     for name in FILES:
         path = ROOT / name
+        if not path.suffix:
+            raise ValueError(f"SkillHub requires a file extension: {name}")
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Missing or unsafe package path: {name}")
         contents[name] = path.read_text(encoding="utf-8")
