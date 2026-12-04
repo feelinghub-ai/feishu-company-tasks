@@ -33,6 +33,6 @@ jobs:
         run: python3 scripts/check_commits.py "$PR_BASE_SHA" "$PR_HEAD_SHA"
       - name: Build and validate the skill package
         run: |
-          package="$RUNNER_TEMP/feishu-company-tasks.zip"
+          package="$RUNNER_TEMP/feishu-collaboration-and-knowledge.zip"
           python3 scripts/package_skill.py 0.0.0 "$package"
           bash scripts/skillhub.sh publish "$package" --dry-run

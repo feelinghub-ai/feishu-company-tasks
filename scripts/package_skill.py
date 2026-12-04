@@ -8,6 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILL_NAME = "feishu-collaboration-and-knowledge"
 SLUG = "feelinghub-ai-feishu-company-tasks"
 FILES = (
     "SKILL.md",
@@ -26,14 +27,15 @@ VERSION = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 
 def skill_metadata(text, version):
     start, frontmatter, body = text.split("---\n", 2)
-    if start or not re.search(r"^name: feishu-company-tasks$", frontmatter, re.M):
-        raise ValueError("SKILL.md must start with the feishu-company-tasks frontmatter.")
+    if start or f"name: {SKILL_NAME}" not in frontmatter.splitlines():
+        raise ValueError(f"SKILL.md must start with the {SKILL_NAME} frontmatter.")
     if not re.search(r"^description: \S", frontmatter, re.M):
         raise ValueError("SKILL.md is missing a description.")
     release_metadata = (
         f"slug: {SLUG}\n"
         f"version: {version}\n"
-        "displayName: 飞书公司任务\n"
+        "displayName: 飞书协作与知识库\n"
+        "summary: 在飞书跟进团队任务、按角色通知同事，并保存和检索团队知识。\n"
         "license: MIT\n"
         "homepage: https://github.com/feelinghub-ai/feishu-company-tasks\n"
     )

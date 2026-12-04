@@ -35,14 +35,14 @@ jobs:
               exit 1
             fi
           fi
-          package="$RUNNER_TEMP/feishu-company-tasks.zip"
+          package="$RUNNER_TEMP/feishu-collaboration-and-knowledge.zip"
           python3 scripts/package_skill.py "${RELEASE_TAG:-0.0.0}" "$package"
           bash scripts/skillhub.sh publish "$package" --dry-run
       - name: Store the validated ZIP
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: skillhub-package
-          path: ${{ runner.temp }}/feishu-company-tasks.zip
+          path: ${{ runner.temp }}/feishu-collaboration-and-knowledge.zip
           if-no-files-found: error
 
   publish:
@@ -71,5 +71,5 @@ jobs:
             echo 'Set SKILLHUB_TOKEN in the GitHub Actions skillhub environment.' >&2
             exit 1
           fi
-          bash scripts/skillhub.sh publish "$RUNNER_TEMP/skillhub-package/feishu-company-tasks.zip" \
+          bash scripts/skillhub.sh publish "$RUNNER_TEMP/skillhub-package/feishu-collaboration-and-knowledge.zip" \
             --changelog="${RELEASE_NOTES:-Release $RELEASE_TAG}"
