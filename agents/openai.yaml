@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书公司任务"
+  short_description: "在飞书提单派单、评论并按角色通知、跟进验收和保存检索知识"
+  default_prompt: "使用 $feishu-company-tasks 查看我在飞书待接单、执行中或待验收的任务。"

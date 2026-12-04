@@ -1,0 +1,20 @@
+# 从团队自己的飞书资源链接获取标识。
+base_url: null
+task_table_id: null
+task_view_id: null
+task_form_share_token: null
+
+# 按需填写。仅使用任务评论时可以留空。
+department_routes_table_id: null
+department_registration_form_share_token: null
+knowledge_table_id: null
+knowledge_view_id: null
+knowledge_form_share_token: null
+
+# 键是说明中的默认字段或状态名，值是当前 Base 的对应名称。
+task_fields: {}
+task_statuses: {}
+knowledge_fields: {}
+
+# 可选。例如以视图名为键、以对应的视图 ID 为值。
+task_views: {}
